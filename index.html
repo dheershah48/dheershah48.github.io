@@ -13,37 +13,37 @@
   padding: 0;
   box-sizing: border-box;
   font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
 }
 
 body {
   background: linear-gradient(135deg, #ff758c, #ff7eb3);
   color: white;
+  overflow-x: hidden;
+}
+
+.section {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  overflow: hidden;
-}
-
-.container {
-  max-width: 600px;
   padding: 40px;
-  animation: fadeIn 1.5s ease-in-out;
 }
 
 h1 {
-  font-size: 2.3rem;
-  margin-bottom: 20px;
+  font-size: 2.5rem;
 }
 
 p {
-  font-size: 1.1rem;
-  margin-bottom: 20px;
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin-top: 20px;
   line-height: 1.6;
 }
 
 button {
+  margin-top: 30px;
   background: white;
   color: #ff4d6d;
   border: none;
@@ -61,45 +61,91 @@ button:hover {
 
 .voucher {
   display: none;
-  margin-top: 25px;
-  animation: fadeIn 1s ease-in-out;
+  margin-top: 30px;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.voucher-image {
+  width: 100%;
+  max-width: 500px;
+  height: 300px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 1.2rem;
+  backdrop-filter: blur(10px);
+}
+
+.hearts {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.hearts::before {
+  content: "❤️ ❤️ ❤️ ❤️ ❤️";
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  animation: float 15s linear infinite;
+  opacity: 0.1;
+  font-size: 30px;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-  <h1>Happy Valentine’s Day, cutie ❤️</h1>
+<div class="hearts"></div>
 
-  <p>
-    You once told me La Casa di Nico is your favourite.
-    So I remembered.
-  </p>
+<section class="section">
+  <div>
+    <h1>Happy Valentine’s Day, cutie ❤️</h1>
+  </div>
+</section>
 
-  <p>
-    Nothing dramatic. Nothing over the top.
-    Just something small for someone I genuinely enjoy.
-  </p>
-
-  <button onclick="showVoucher()">Open Your Surprise</button>
-
-  <div class="voucher" id="voucher">
-    <p style="font-weight:600;">
-      🎟️ 5000 KSH Voucher  
-      <br>La Casa di Nico
+<section class="section">
+  <div>
+    <p>
+      You once told me La Casa di Nico is your favourite.
+      So I remembered.
     </p>
-    <p style="margin-top:10px; font-size:0.95rem;">
-      Use it whenever you want.
-      Preferably when you're dressed cute.
+    <p>
+      Nothing dramatic.
+      Just something small for someone I genuinely enjoy.
     </p>
   </div>
-</div>
+</section>
+
+<section class="section">
+  <div>
+    <button onclick="showVoucher()">Open Your Surprise</button>
+
+    <div class="voucher" id="voucher">
+      <div class="voucher-image">
+        🎟️ Voucher Loading...
+      </div>
+
+      <p style="margin-top:15px;">
+        Use it whenever you want.
+        Preferably when you're dressed cute.
+      </p>
+    </div>
+
+    <p style="opacity:0.05; font-size:12px; margin-top:50px;">
+      P.S. If you're smiling right now, I win.
+    </p>
+  </div>
+</section>
 
 <script>
 function showVoucher() {
